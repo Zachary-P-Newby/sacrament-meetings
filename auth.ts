@@ -6,7 +6,7 @@ import bcrypt from 'bcryptjs';
 import { authConfig } from './auth.config';
 import { getUserByEmail } from '@/app/lib/authFunctions'; // your DB query function
 
-export const { auth, signIn, signOut } = NextAuth({
+export const { auth, handlers, signIn, signOut } = NextAuth({
   ...authConfig,
   providers: [
     Credentials({
@@ -16,7 +16,7 @@ export const { auth, signIn, signOut } = NextAuth({
           .safeParse(credentials);
 
         if (!parsed.success) return null;
-        console.log(parsed.data);
+
         const { email, password } = parsed.data;
         const user = await getUserByEmail(email);
         if (!user) return null;

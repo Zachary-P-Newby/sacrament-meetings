@@ -4,12 +4,14 @@ import CurrentDate from "./CurrentDate"
 import { Suspense } from "react"
 import { auth } from '@/auth';
 import { SignOutButton } from "./SignOutButton";
+import { connection } from "next/server";
 
 
 
 const navigationClass = "px-1 py-2 inline flex flex-row flex-1 sm:flex-col sm:flex-gap-4";
 
 async function Navigation(){
+    await connection();
     const session = await auth();
     const user = session?.user;
 

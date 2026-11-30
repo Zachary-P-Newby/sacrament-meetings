@@ -3,7 +3,7 @@ export default function MeetingNotFoundPage(){
 
 
   return(
-      <main className="flex flex-1 w-full max-w-7xl flex-col items-center justify-center py-32 px-16 bg-neutral dark:bg-foreground">
+      <main className="flex flex-1 w-full max-w-window flex-col items-center justify-center py-32 px-16 bg-neutral dark:bg-foreground">
       <h1 className="text-body-text text-4xl">404 Not Found</h1>
   
         <section  className="flex flex-col items-center space-evenly gap-1">
