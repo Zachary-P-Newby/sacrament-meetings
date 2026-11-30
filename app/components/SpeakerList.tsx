@@ -1,4 +1,4 @@
-import { SpeakerItem } from "@/lib/types";
+import { SpeakerItem } from "@/app/lib/types";
 
 interface SpeakerListProps {
   speakers: SpeakerItem[];

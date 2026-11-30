@@ -1,4 +1,4 @@
-import { SacramentMeeting, formatMeetingType} from "@/lib/types";
+import { SacramentMeeting, formatMeetingType} from "@/app/lib/types";
 import SpeakerList from "./SpeakerList";
 
 

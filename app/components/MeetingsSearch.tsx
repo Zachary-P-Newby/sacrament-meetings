@@ -23,6 +23,8 @@ export function MeetingSearch(){
     return (
         <input className="bg-white border-primary rounded-md p-1 border-solid block w-100"
         type="search"
+        id="meeting-search"
+        name="meeting-search"
         placeholder="Search by speaker, leader, or meeting type..."
         defaultValue={searchParams.get('query')?.toString()}
         onChange={(e) => handleSearch(e.target.value)}

@@ -14,11 +14,11 @@ export default function Navlinks(props:NavlinkProp){
 
     return(
 
-        <nav className="p-0 mx-auto my-0 inline">
+        <nav className="p-0 mx-auto my-0 inline text-xl">
             <Link
             href={props.page}
             className={clsx(
-                "rounded-sm p-1 font-barlow font-bold",{
+                "rounded-sm p-1 font-barlow font-bold shadow-md ",{
                     "text-neutral bg-primary dark:text-primary dark:bg-foreground": pathname === props.page,
                     "text-primary bg-neutral dark:text-foreground dark:bg-primary": pathname != props.page
                 }

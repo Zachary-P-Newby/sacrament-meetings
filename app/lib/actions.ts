@@ -3,13 +3,23 @@ import { addMeeting as addMeetingQuery, updateMeeting as updatMeetingQuery, dele
 import { revalidatePath } from 'next/cache';
 import { redirect } from "next/navigation";
 import { SpeakerItem, SacramentMeeting } from "./types";
-import { SacramentMeetingSchema, State } from "./SacramentMeetingSchema";
+import { SacramentMeetingSchema, State as SacramentMeetingState } from "./SacramentMeetingSchema";
+import { signIn } from '@/auth';
+import { AuthError } from 'next-auth';
+import { auth } from '@/auth';
 
+async function requireOwnerSession() {
+  const session = await auth();
+  if (!session?.user) throw new Error('Not authenticated');
+  return session;
+}
 
 export async function createMeeting(
-    previousState: State,
+    previousState: SacramentMeetingState,
     formData: FormData
-    ): Promise<State> {
+    ): Promise<SacramentMeetingState> {
+    
+    await requireOwnerSession();
     
     let announcements: string[] = [];
     if(formData.get("announcements")){
@@ -75,9 +85,12 @@ export async function createMeeting(
 
 export async function updateMeeting(
     id: string,
-    previousState: State,
+    previousState: SacramentMeetingState,
     formData: FormData
-    ): Promise<State> {
+    ): Promise<SacramentMeetingState> {
+    
+    await requireOwnerSession();
+    
     let announcements: string[] = [];
     if(formData.get("announcements")){
         const announcementsRaw = formData.get("announcements");
@@ -147,7 +160,9 @@ export async function updateMeeting(
 
 
 export async function deleteMeeting(id: string){
-  if(id){
+    await requireOwnerSession();
+  
+    if(id){
     try {
         await deleteMeetingQuery(parseInt(id));
         }
@@ -163,6 +178,22 @@ export async function deleteMeeting(id: string){
 };
 
 
-
-
+export async function authenticate(
+  prevState: string | undefined,
+  formData: FormData,
+) {
+  try {
+    await signIn('credentials', formData);
+  } catch (error) {
+    if (error instanceof AuthError) {
+      switch (error.type) {
+        case 'CredentialsSignin':
+          return 'Invalid email or password.';
+        default:
+          return 'Something went wrong.';
+      }
+    }
+    throw error; // re-throw so Next.js handles redirects correctly
+  }
+}
 

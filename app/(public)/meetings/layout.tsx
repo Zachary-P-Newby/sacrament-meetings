@@ -1,6 +1,7 @@
 import Link from "next/link"
 import { Suspense } from "react"
 
+
 const linkClass = "mx-1 hover:text-primary font-semibold hover:bg-background rounded-md p-1 dark:hover:bg-foreground"
 
 export default function MeetingsLayout({ children }: LayoutProps<"/">){
@@ -10,8 +11,6 @@ export default function MeetingsLayout({ children }: LayoutProps<"/">){
                 <Link className={linkClass} href="/meetings">All Meetings</Link>
                 <p className="my-auto">{ }|{ }</p>
                 <Link className={linkClass} href="/meetings/current">Current Meeting</Link>
-                <p className="my-auto">{ }|{ }</p>
-                <Link className={linkClass} href="/meetings/new">New Meeting</Link>
             </div>
             <Suspense>
                 {children}

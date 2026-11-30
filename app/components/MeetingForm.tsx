@@ -1,7 +1,7 @@
 "use client"
 import { useState, useActionState } from "react";
-import type { State } from "@/lib/SacramentMeetingSchema";
-import { SacramentMeeting, SpeakerItem } from "@/lib/types";
+import type { State } from "@/app/lib/SacramentMeetingSchema";
+import { SacramentMeeting, SpeakerItem } from "@/app/lib/types";
 
 
 

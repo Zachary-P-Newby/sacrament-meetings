@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getMeetingById } from "@/lib/meetings-db";
+import { getMeetingById } from "@/app/lib/meetings-db";
 
 export async function GET(
     _request: Request,

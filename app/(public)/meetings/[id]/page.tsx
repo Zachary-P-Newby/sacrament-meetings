@@ -1,11 +1,30 @@
 import { Suspense } from "react";
-import MeetingDetail from "@/components/MeetingDetail";
-import { SacramentMeeting } from "@/lib/types";
+import MeetingDetail from "@/app/components/MeetingDetail";
+import { SacramentMeeting } from "@/app/lib/types";
 import { notFound } from "next/navigation";
+import type { Metadata } from 'next';
 
 type MeetingPageProps = {
   params: Promise<{ id: string }>;
 };
+
+export async function generateMetadata({ params }: MeetingPageProps): Promise<Metadata> {
+  const { id } = await params;
+  const meeting = await fetchMeeting(id);
+
+  if (!meeting) {
+    return {
+      title: 'meeting Not Found',
+      description: 'The requested meeting could not be found.',
+    };
+  }
+
+  return {
+    title: `${meeting.date} Meeting`,
+    description: `${meeting.date} Meeting details`,
+  };
+}
+
 
 async function fetchMeeting(id: string): Promise<SacramentMeeting | null> {
   console.log("fetch meeting")

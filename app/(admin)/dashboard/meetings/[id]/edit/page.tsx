@@ -1,8 +1,8 @@
 
-import MeetingForm from "@/components/MeetingForm";
-import { updateMeeting } from "@/lib/actions";
+import MeetingForm from "@/app/components/MeetingForm";
+import { updateMeeting } from "@/app/lib/actions";
 import { Suspense } from "react";
-import { SacramentMeeting } from "@/lib/types";
+import { SacramentMeeting } from "@/app/lib/types";
 import { notFound } from "next/navigation";
 
 type MeetingPageProps = {
@@ -50,9 +50,9 @@ export default async function EditMeetingPage({ params }: MeetingPageProps){
     
     
     return(
-            <main className="font-barlow w-full mx-2">
-                <h1 className="font-barlow font-bold text-3xl text-center">Update Meeting: </h1>
-            <div className="bg-neutral p-2 flex flex-col items-center justify-center w-full max-w-window">
+            <main className="font-barlow w-full max-w-window">
+                <h1 className="font-barlow font-bold text-3xl text-center py-2">Update Meeting: </h1>
+            <div className="bg-neutral py-2 flex flex-col items-center justify-center w-full max-w-window mx-0">
                 <Suspense>
                     <EditForm params={params}/>
                 </Suspense>

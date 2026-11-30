@@ -1,6 +1,6 @@
-import { getThisSunday } from "@/lib/types";
+import { getThisSunday } from "@/app/lib/types";
 import { redirect } from "next/navigation";
-import { getMeetingIdByDate } from "@/lib/meetings-db";
+import { getMeetingIdByDate } from "@/app/lib/meetings-db";
 import { connection } from 'next/server'
 export default async function CurrentMeeting(){
     await connection();

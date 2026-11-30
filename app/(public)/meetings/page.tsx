@@ -1,7 +1,15 @@
-import { MeetingSearch } from "@/components/MeetingsSearch";
-import { getMeetings, getMeetingsTotalPages } from "@/lib/meetings-db";
-import MeetingCard from "@/components/MeetingCard";
-import Pagination from "@/components/Pagination";
+import { MeetingSearch } from "@/app/components/MeetingsSearch";
+import { getMeetings, getMeetingsTotalPages } from "@/app/lib/meetings-db";
+import MeetingCard from "@/app/components/MeetingCard";
+import Pagination from "@/app/components/Pagination";
+
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'Meeting List',
+};
+
+
 type Props = {
     searchParams?: Promise<{query?:string, page?:string}>;
 }

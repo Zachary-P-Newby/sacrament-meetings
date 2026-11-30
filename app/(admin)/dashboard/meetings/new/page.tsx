@@ -1,7 +1,15 @@
 
-import MeetingForm from "@/components/MeetingForm";
-import { createMeeting } from "@/lib/actions";
+import MeetingForm from "@/app/components/MeetingForm";
+import { createMeeting } from "@/app/lib/actions";
 import { Suspense } from "react";
+
+
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'New Meeting',
+};
+
 
 export default async function  CreateMeetingPage(){
 

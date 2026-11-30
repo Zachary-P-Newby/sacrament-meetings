@@ -1,4 +1,4 @@
-import { getMeetings } from "@/lib/meetings-db";
+import { getMeetings } from "@/app/lib/meetings-db";
 import { NextRequest, NextResponse} from "next/server";
 
 export async function GET(request: NextRequest) {
